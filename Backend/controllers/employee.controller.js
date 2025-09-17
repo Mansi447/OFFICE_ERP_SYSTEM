@@ -17,8 +17,7 @@ const addEmployee = async (req, res) => {
       date_of_birth,
       gender,
 
-      // Employee-specific fields
-      department,
+      department="na",
       manager_id,
       date_of_joining,
       experience,
@@ -33,7 +32,6 @@ const addEmployee = async (req, res) => {
       documents,
     } = req.body;
 
-    // Step 1: Check if user already exists
     const existingUser = await User.findOne({ email });
     if (existingUser) {
       const existingEmployee = await Employee.findOne({
@@ -46,7 +44,6 @@ const addEmployee = async (req, res) => {
       }
     }
 
-    // Step 2: Create new user if doesn't exist
     let user;
     if (!existingUser) {
       const hashedPassword = await bcrypt.hash(password, 10);
@@ -69,12 +66,12 @@ const addEmployee = async (req, res) => {
       user = existingUser;
     }
     const dept = await Department.findOne({
-      name: new String(department).toLowerCase(),
+      name: new String(department)?.toLowerCase(),
     });
-    if (department.toLowerCase() !== "na" && !dept) {
+    if (new String(department).toLowerCase() !== "na" && !dept) {
       return res.status(400).json({ message: "No Such Department Exist." });
     }
-    // Step 3: Create Employee entry
+
     const employee = new Employee({
       _id: user._id,
       user: user._id,
@@ -189,8 +186,8 @@ const editEmployee = async (req, res) => {
 
     // Validate department if changed
     let dept = null;
-    if (department && department.toLowerCase() !== "na") {
-      dept = await Department.findOne({ name: department.toLowerCase() });
+    if (department && department !== "na") {
+      dept = await Department.findOne({ name: department });
       if (!dept) {
         return res.status(400).json({ message: "No such department exists." });
       }
@@ -213,7 +210,7 @@ const editEmployee = async (req, res) => {
 
     await employee.save();
 
-    // Remove from old department if changed
+    // Remove from old department if changeds
     if (dept && oldDeptId && oldDeptId !== dept._id.toString()) {
       await Department.findByIdAndUpdate(oldDeptId, {
         $pull: { employees: employee._id },

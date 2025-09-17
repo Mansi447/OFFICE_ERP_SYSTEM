@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:dev": "vite build --mode development" 
   },
   "dependencies": {
     "@headlessui/react": "^2.2.4",
@@ -16,6 +17,7 @@
     "bootstrap": "^5.3.6",
     "framer-motion": "^12.18.1",
     "Frontend": "file:",
+    "lovable-tagger": "^1.1.9",
     "lucide-react": "^0.513.0",
     "office-erp": "file:",
     "office-erp-fe": "file:",

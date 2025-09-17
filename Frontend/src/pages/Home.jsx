@@ -9,12 +9,12 @@ const Home = ({ user, setUser }) => {
   const navigate = useNavigate();
 
   const buttonStyle =
-    "hover:bg-[#000000] text-white px-4 py-2 rounded cursor-pointer bg-gray-700 hover:text-green-500 transition";
+    "hover:bg-[#000000] text-white px-2 sm:px-3 lg:px-4 py-2 sm:py-2 rounded cursor-pointer bg-gray-700 hover:text-green-500 transition text-xs sm:text-sm lg:text-base text-center leading-tight";
 
   return (
-    <div className="flex h-screen">
+    <div className="flex h-screen overflow-hidden">
       <div className="flex-1 flex flex-col">
-        <main className="p-6 bg-gray-50 min-h-screen">
+        <main className="p-3 sm:p-4 lg:p-6 bg-gray-50 min-h-screen overflow-y-auto">
           <div className="mb-6">
             <div>
               {user.roles?.length > 1 &&
@@ -57,21 +57,21 @@ const Home = ({ user, setUser }) => {
           {/* Admin */}
           {isAdmin && (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+              <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6 mb-4 sm:mb-6">
                 {user?.stats?.map((stat, idx) => (
-                  <div key={idx} className="bg-white rounded-xl shadow p-4">
-                    <h2 className="text-sm text-gray-500">{stat.label}</h2>
-                    <p className="text-xl font-semibold text-gray-800">
+                  <div key={idx} className="bg-white rounded-lg sm:rounded-xl shadow p-3 sm:p-4">
+                    <h2 className="text-xs sm:text-sm text-gray-500 mb-1">{stat.label}</h2>
+                    <p className="text-lg sm:text-xl font-semibold text-gray-800">
                       {stat.value}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <h2 className="text-lg font-bold text-gray-700 mb-2">
+              <h2 className="text-base sm:text-lg font-bold text-gray-700 mb-2 sm:mb-3">
                 Quick Actions
               </h2>
-              <div className="flex flex-wrap gap-4 mb-6">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-wrap gap-2 sm:gap-3 lg:gap-4 mb-4 sm:mb-6">
                 <button
                   onClick={() => navigate("/admin-profile")}
                   className={buttonStyle}
@@ -161,21 +161,21 @@ const Home = ({ user, setUser }) => {
           {/* Employee */}
           {isEmployee && (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-6 mb-4 sm:mb-6">
                 {user?.stats?.map((stat, idx) => (
-                  <div key={idx} className="bg-white rounded-xl shadow p-4">
-                    <h2 className="text-sm text-gray-500">{stat.label}</h2>
-                    <p className="text-xl font-semibold text-gray-800">
+                  <div key={idx} className="bg-white rounded-lg sm:rounded-xl shadow-md hover:shadow-lg transition-shadow p-4 sm:p-5">
+                    <h2 className="text-xs sm:text-sm text-gray-500 mb-1 sm:mb-2 font-medium">{stat.label}</h2>
+                    <p className="text-xl sm:text-2xl font-bold text-gray-800">
                       {stat.value}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <h2 className="text-lg font-bold text-gray-700 mb-2">
+              <h2 className="text-base sm:text-lg font-bold text-gray-700 mb-3 sm:mb-4">
                 Quick Actions
               </h2>
-              <div className="flex flex-wrap gap-4 mb-6">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:flex xl:flex-wrap gap-2 sm:gap-3 lg:gap-4 mb-4 sm:mb-6">
                 <button
                   onClick={() => navigate("/profile")}
                   className={buttonStyle}
@@ -219,21 +219,21 @@ const Home = ({ user, setUser }) => {
           {/* HR */}
           {isHR && (
             <>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4 lg:gap-6 mb-4 sm:mb-6">
                 {user?.stats?.map((stat, idx) => (
-                  <div key={idx} className="bg-white rounded-xl shadow p-4">
-                    <h2 className="text-sm text-gray-500">{stat.label}</h2>
-                    <p className="text-xl font-semibold text-gray-800">
+                  <div key={idx} className="bg-white rounded-lg sm:rounded-xl shadow-md hover:shadow-lg transition-shadow p-4 sm:p-5">
+                    <h2 className="text-xs sm:text-sm text-gray-500 mb-1 sm:mb-2 font-medium">{stat.label}</h2>
+                    <p className="text-xl sm:text-2xl font-bold text-gray-800">
                       {stat.value}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <h2 className="text-lg font-bold text-gray-700 mb-2">
+              <h2 className="text-base sm:text-lg font-bold text-gray-700 mb-3 sm:mb-4">
                 Quick Actions
               </h2>
-              <div className="flex flex-wrap gap-4 mb-6">
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:flex xl:flex-wrap gap-2 sm:gap-3 lg:gap-4 mb-4 sm:mb-6">
                 {/* HR + Shared Admin Pages */}
                 <button
                   onClick={() => navigate("/manage-employees")}
@@ -320,11 +320,12 @@ const Home = ({ user, setUser }) => {
           )}
 
           {/* Recent Activity */}
-          <div className="mt-8">
-            <h2 className="text-lg font-bold text-gray-700 mb-4">
+          <div className="mt-6 sm:mt-8">
+            <h2 className="text-base sm:text-lg font-bold text-gray-700 mb-3 sm:mb-4">
               Recent Activity
             </h2>
-            <div className="bg-white shadow rounded-xl p-4 space-y-3">
+            <div className="bg-white shadow-md rounded-lg sm:rounded-xl p-4 sm:p-6 space-y-3">
+              <p className="text-gray-500 text-sm">No recent activity to display.</p>
               {/* Sample activities - Replace with dynamic data if needed */}
             </div>
           </div>

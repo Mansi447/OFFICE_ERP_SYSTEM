@@ -398,8 +398,8 @@ const Sidebar = ({ user, setUser, expanded, setExpanded }) => {
           ${
             isMobile
               ? expanded
-                ? "w-64 translate-x-0"
-                : "w-64 -translate-x-full"
+                ? "w-72 translate-x-0"
+                : "w-72 -translate-x-full"
               : expanded
               ? "w-64"
               : "w-16"
@@ -408,12 +408,28 @@ const Sidebar = ({ user, setUser, expanded, setExpanded }) => {
       >
         {/* Header */}
         <div className="p-4 flex items-center justify-between flex-shrink-0 border-b border-gray-100">
-          <span
-            className={`text-xl font-bold text-gray-800 sm:text-2xl transition-opacity duration-200 
-              ${!expanded && !isMobile ? "opacity-0" : "opacity-100"}`}
-          >
-            TAC
-          </span>
+          <div className="flex flex-col">
+            {/* PRISM colorful letters */}
+            <span
+              className={`text-xl sm:text-2xl font-extrabold tracking-wide transition-opacity duration-200 
+        ${!expanded && !isMobile ? "opacity-0" : "opacity-100"}`}
+            >
+              <span className="text-red-500">P</span>
+              <span className="text-orange-500">R</span>
+              <span className="text-emerald-600">I</span>
+              <span className="text-blue-600">S</span>
+              <span className="text-purple-600">M</span>
+            </span>
+
+            {/* Tagline */}
+            {(expanded || isMobile) && (
+              <p className="text-xs sm:text-sm text-gray-500 mt-1">
+                Productivity, Resource Insights and Sentiment Management
+              </p>
+            )}
+          </div>
+
+          {/* Close button (mobile only) */}
           {isMobile && expanded && (
             <button
               onClick={() => setExpanded(false)}

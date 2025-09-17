@@ -55,7 +55,7 @@ const Login = ({ setUser }) => {
           data.user.role = data.user.roles[0];
         }
         setUser(data.user || {});
-
+        
         setAlert({
           type: "success",
           message: "Login Successful!",
